@@ -1,0 +1,36 @@
+# SPOTTER CODE — gera o instalador do Windows (.exe) de graça no GitHub.
+# Como usar: aba "Actions" > "Gerar app Windows" > "Run workflow". Quando terminar, baixe o arquivo em "Artifacts".
+name: Gerar app Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+      - name: Montar programa embutido (bibliotecas locais)
+        run: node scripts/prepare.js
+      - name: Gerar .exe
+        run: npx electron-builder --win --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Guardar o resultado
+        uses: actions/upload-artifact@v4
+        with:
+          name: SPOTTER-CODE-Windows
+          path: |
+            desktop/dist/*.exe
+          if-no-files-found: error
