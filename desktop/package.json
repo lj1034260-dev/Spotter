@@ -34,10 +34,9 @@
     "asar": true,
     "win": {
       "target": ["nsis", "portable"],
-      "icon": "app/icons/icon-512.png",
-      "artifactName": "SPOTTER-CODE-${version}-${target}.${ext}"
+      "icon": "app/icons/icon-512.png"
     },
-    "nsis": { "oneClick": true, "perMachine": false, "deleteAppDataOnUninstall": false },
+    "nsis": { "oneClick": true, "perMachine": false, "deleteAppDataOnUninstall": false, "artifactName": "SPOTTER-CODE-${version}-instalador.${ext}" },
     "portable": { "artifactName": "SPOTTER-CODE-${version}-portatil.${ext}" }
   }
 }
