@@ -40,7 +40,10 @@ const Cloud = (() => {
     client.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') { recovering = true; showRecovery(); } });
     return client;
   }
-  const redirect = () => location.origin + location.pathname;
+  // No app de Windows o endereço é interno (app://), que o Supabase não aceita como destino de link de e-mail.
+  // Por isso, lá, os links de confirmação/recuperação apontam para a página publicada (GitHub Pages).
+  const PUBLIC_URL = 'https://1j1034260-dev.github.io/Spotter/';
+  const redirect = () => (window.SPOTTER_DESKTOP ? PUBLIC_URL : location.origin + location.pathname);
 
   /* ---------- Conta ---------- */
   async function signUp(email, pw) {
